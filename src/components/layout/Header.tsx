@@ -24,7 +24,7 @@ export function Header() {
       {/* Top bar — desktop only */}
       <div className="bg-brand-forest text-white text-xs py-1.5 px-4 text-center hidden md:block">
         <PawPrint size={14} weight="fill" className="inline mr-1 text-brand-gold" />
-        Tudo para o seu Pet com carinho e qualidade! &nbsp;|&nbsp;{" "}
+        Tudo para Pets, Pássaros e Peixes com carinho e qualidade! &nbsp;|&nbsp;{" "}
         <a href="https://wa.me/5549998142661" className="underline font-bold hover:text-brand-gold transition-colors">
           (49) 99814-2661
         </a>
@@ -58,7 +58,7 @@ export function Header() {
           <input
             type="text"
             name="q"
-            placeholder="Buscar ração, acessório, medicamento pet..."
+            placeholder="Buscar ração, acessório, gaiola, peixes..."
             className="w-full h-11 pl-4 pr-12 rounded-full border border-gray-300 focus:outline-none focus:border-brand-forest focus:ring-1 focus:ring-brand-forest transition-colors bg-gray-50 text-sm"
           />
           <button type="submit" aria-label="Buscar" className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-brand-forest hover:bg-gray-100 rounded-full transition-colors">
@@ -112,7 +112,7 @@ export function Header() {
           <input
             type="text"
             name="q"
-            placeholder="Buscar produto para seu pet..."
+            placeholder="Buscar produto..."
             className="w-full h-11 pl-4 pr-12 rounded-full border border-gray-300 focus:outline-none focus:border-brand-forest focus:ring-1 focus:ring-brand-forest transition-colors bg-gray-50 text-sm"
           />
           <button type="submit" aria-label="Buscar" className="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-brand-forest hover:bg-gray-100 rounded-full transition-colors">

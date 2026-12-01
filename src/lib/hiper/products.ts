@@ -121,6 +121,64 @@ const MOCK_PRODUCTS: HiperProduct[] = [
     brand: 'Super Secão',
     isActive: true,
   },
+  {
+    id: 'p21',
+    name: 'Gaiola para Canário e Pássaros Pequenos com Poleiros e Comedouros',
+    description: 'Gaiola aramada com pintura epóxi branca, acompanha comedouros acrílicos e poleiros plásticos. Ideal para canários e pequenas aves.',
+    price: 89.90,
+    promotionalPrice: 79.90,
+    stock: 15,
+    sku: 'GAIOLA-CANARIO-01',
+    categoryId: 'cat-gaiolas',
+    categoryName: 'Gaiolas',
+    images: ['https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=800&q=80'],
+    weight: 1.5,
+    brand: 'Rancho das Aves',
+    isActive: true,
+  },
+  {
+    id: 'p22',
+    name: 'Mistura Especial para Calopsita e Pássaros 500g',
+    description: 'Alimento completo e balanceado com sementes nobres selecionadas para calopsitas e agapornis.',
+    price: 18.90,
+    stock: 45,
+    sku: 'RACAO-CALOPSITA-500G',
+    categoryId: 'cat-passaros-on',
+    categoryName: 'Pássaros ON',
+    images: ['https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=800&q=80'],
+    weight: 0.5,
+    brand: 'NutriAves',
+    isActive: true,
+  },
+  {
+    id: 'p23',
+    name: 'Ração Alcon Basic para Peixes Ornamentais em Flocos 50g',
+    description: 'Alimento completo em flocos para peixes tropicais de aquário. Enriquecido com vitaminas e minerais.',
+    price: 22.50,
+    promotionalPrice: 19.90,
+    stock: 28,
+    sku: 'ALCON-BASIC-50G',
+    categoryId: 'cat-peixes',
+    categoryName: 'Peixes',
+    images: ['https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=800&q=80'],
+    weight: 0.05,
+    brand: 'Alcon',
+    isActive: true,
+  },
+  {
+    id: 'p24',
+    name: 'Condicionador de Água para Aquários ProtectFish 100ml',
+    description: 'Neutraliza cloro, cloraminas e metais pesados da água da torneira, tornando-a segura para peixes.',
+    price: 29.90,
+    stock: 20,
+    sku: 'PROTECTFISH-100ML',
+    categoryId: 'cat-peixes',
+    categoryName: 'Peixes',
+    images: ['https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80'],
+    weight: 0.1,
+    brand: 'AcquaTech',
+    isActive: true,
+  },
 ];
 
 const USE_MOCKS = process.env.USE_HIPER_MOCK === 'true' || !process.env.HIPER_API_KEY;
@@ -245,6 +303,12 @@ function matchesCategory(product: HiperProduct, target: string): boolean {
   if (t === 'passaros') {
     const mapping = Object.values(CATEGORY_MAPPING).find(m => m.slug === productSlug);
     return mapping?.parent === 'passaros' || productSlug === 'passaros';
+  }
+
+  // "peixes" = show all Peixes sub-category products
+  if (t === 'peixes') {
+    const mapping = Object.values(CATEGORY_MAPPING).find(m => m.slug === productSlug);
+    return mapping?.parent === 'peixes' || productSlug === 'peixes';
   }
 
   // Direct match on the resolved slug

@@ -5,7 +5,9 @@ import { TrustBar } from "@/components/home/TrustBar";
 import { ProductCard } from "@/components/product/ProductCard";
 import { OffersCarousel } from "@/components/home/OffersCarousel";
 import { getFeaturedProducts, getProducts } from "@/lib/hiper/products";
-import { PawPrint } from "@phosphor-icons/react/dist/ssr";
+import { PawPrint, Bird, FishSimple } from "@phosphor-icons/react/dist/ssr";
+
+export const dynamic = 'force-dynamic';
 
 export default async function Home() {
   const featuredProducts = await getFeaturedProducts();
@@ -29,7 +31,7 @@ export default async function Home() {
           <div className="flex items-center justify-between mb-10">
             <h2 className="text-3xl md:text-4xl font-display font-black text-brand-dark tracking-tight flex items-center gap-3">
               <PawPrint size={32} weight="fill" className="text-brand-gold" />
-              Destaques <span className="text-brand-forest">Pet</span>
+              Destaques <span className="text-brand-forest">Rancho</span>
             </h2>
             <Link href="/produtos" className="hidden md:flex items-center gap-2 text-sm font-bold text-brand-forest hover:text-brand-forest-dark transition-colors uppercase tracking-wider bg-white px-5 py-2.5 rounded-full shadow-sm hover:shadow-md border border-brand-forest/10">
               Ver todos
@@ -53,7 +55,7 @@ export default async function Home() {
             <span className="text-brand-gold font-display font-black text-2xl">RP</span>
           </div>
           <h2 className="text-2xl md:text-4xl font-display font-bold text-brand-dark leading-tight">
-            &quot;O melhor para o seu pet com carinho, qualidade e preço justo.&quot;
+            &quot;O melhor para seus animais com carinho, qualidade e preço justo.&quot;
           </h2>
           <p className="mt-6 text-brand-forest font-bold uppercase tracking-widest text-sm">
             🐾 Bem-vindo ao Rancho dos Pinheiros

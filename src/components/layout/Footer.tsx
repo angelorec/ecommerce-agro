@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MapPin, WhatsappLogo, InstagramLogo, EnvelopeSimple, PawPrint } from "@phosphor-icons/react/dist/ssr";
+import { MapPin, WhatsappLogo, InstagramLogo, EnvelopeSimple, PawPrint, Bird, FishSimple } from "@phosphor-icons/react/dist/ssr";
 
 export function Footer() {
   return (
@@ -24,7 +24,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm text-gray-400 leading-relaxed max-w-[280px]">
-              Tudo para o seu pet com carinho e qualidade. Rações, acessórios, higiene e saúde animal com atendimento especializado.
+              Tudo para pets, pássaros e peixes com carinho e qualidade. Rações, acessórios, gaiolas e saúde animal com atendimento especializado.
             </p>
             <div className="flex gap-4 pt-2">
               <a href="https://instagram.com/agropecuaria.rancho" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-brand-gold hover:text-brand-dark transition-colors">
@@ -62,10 +62,11 @@ export function Footer() {
               Departamentos
             </h3>
             <ul className="space-y-2 text-sm text-gray-300">
-              <li><Link href="/categorias/caes" className="hover:text-white transition-colors">Cães</Link></li>
-              <li><Link href="/categorias/gatos" className="hover:text-white transition-colors">Gatos</Link></li>
-              <li><Link href="/categorias/higiene-pet" className="hover:text-white transition-colors">Higiene e Beleza Pet</Link></li>
-              <li><Link href="/categorias/acessorios-pet" className="hover:text-white transition-colors">Acessórios Pet</Link></li>
+              <li><Link href="/categorias/pets" className="hover:text-white transition-colors flex items-center gap-2"><PawPrint size={14} weight="fill" className="text-brand-gold/60" />Pets</Link></li>
+              <li><Link href="/categorias/racoes-cao" className="hover:text-white transition-colors pl-6">Rações Cão</Link></li>
+              <li><Link href="/categorias/racoes-gato" className="hover:text-white transition-colors pl-6">Rações Gato</Link></li>
+              <li><Link href="/categorias/passaros" className="hover:text-white transition-colors flex items-center gap-2"><Bird size={14} weight="fill" className="text-sky-400/60" />Pássaros</Link></li>
+              <li><Link href="/categorias/peixes" className="hover:text-white transition-colors flex items-center gap-2"><FishSimple size={14} weight="fill" className="text-teal-400/60" />Peixes</Link></li>
               <li><Link href="/categorias/ofertas" className="hover:text-brand-red transition-colors font-medium">Ofertas da Semana</Link></li>
             </ul>
           </div>

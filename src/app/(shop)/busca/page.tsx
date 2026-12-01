@@ -18,7 +18,7 @@ export default async function SearchPage({ searchParams }: Props) {
   // Popular search suggestions
   const suggestions = [
     "Ração cão", "Ração gato", "Petiscos", "Shampoo pet",
-    "Coleira", "Gaiola", "Ração pássaro", "Vermífugo",
+    "Coleira", "Gaiola", "Ração pássaro", "Peixes", "Vermífugo",
   ];
 
   return (
@@ -49,7 +49,7 @@ export default async function SearchPage({ searchParams }: Props) {
               type="text"
               name="q"
               defaultValue={q}
-              placeholder="Buscar ração, acessório, gaiola, vermífugo..."
+              placeholder="Buscar ração, acessório, gaiola, peixes, vermífugo..."
               className="w-full h-14 pl-12 pr-4 rounded-xl border border-gray-200 focus:outline-none focus:border-brand-forest focus:ring-2 focus:ring-brand-forest/20 text-base bg-white shadow-sm transition-all"
             />
             <MagnifyingGlass size={22} weight="bold" className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-brand-forest transition-colors" />

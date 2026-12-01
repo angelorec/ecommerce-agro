@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { PawPrint } from "@phosphor-icons/react/dist/ssr";
+import { PawPrint, Bird, FishSimple } from "@phosphor-icons/react/dist/ssr";
 
 /**
- * Category navigation bar — simplified to show only PETS category.
+ * Category navigation bar — shows PETS, PÁSSAROS, PEIXES categories.
  */
 export function CategoryNav() {
   return (
@@ -16,6 +16,24 @@ export function CategoryNav() {
             >
               <PawPrint size={16} weight="fill" className="text-brand-forest" />
               PETS
+            </Link>
+          </li>
+          <li className="flex-shrink-0">
+            <Link
+              href="/categorias/passaros"
+              className="flex items-center gap-1.5 text-[13px] font-bold text-brand-dark hover:text-sky-600 transition-colors uppercase tracking-wide whitespace-nowrap"
+            >
+              <Bird size={16} weight="fill" className="text-sky-500" />
+              Pássaros
+            </Link>
+          </li>
+          <li className="flex-shrink-0">
+            <Link
+              href="/categorias/peixes"
+              className="flex items-center gap-1.5 text-[13px] font-bold text-brand-dark hover:text-teal-600 transition-colors uppercase tracking-wide whitespace-nowrap"
+            >
+              <FishSimple size={16} weight="fill" className="text-teal-500" />
+              Peixes
             </Link>
           </li>
           <li className="flex-shrink-0">

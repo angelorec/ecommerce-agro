@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useCart } from "@/lib/cart";
 import { 
   List, X, ShoppingCart, User, WhatsappLogo, 
-  PawPrint, Tag, House, Info, Phone, Storefront
+  PawPrint, Bird, FishSimple, Tag, House, Info, Phone, Storefront
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 
@@ -16,6 +16,11 @@ const PETS_SUBCATEGORIES = [
   { slug: "petiscos",              name: "Petiscos" },
   { slug: "racoes-cao",            name: "Rações de Cães" },
   { slug: "racoes-gato",           name: "Rações de Gato" },
+];
+
+const PASSAROS_SUBCATEGORIES = [
+  { slug: "gaiolas",     name: "Gaiolas" },
+  { slug: "passaros-on", name: "Pássaros ON" },
 ];
 
 const emptySubscribe = () => () => {};
@@ -40,7 +45,6 @@ export function MobileNav() {
   const mounted = useHydrated();
 
   const totalItems = mounted ? getTotalItems() : 0;
-
 
   // Lock scroll when open
   useEffect(() => {
@@ -129,12 +133,14 @@ export function MobileNav() {
                   </li>
                 ))}
 
-                {/* PETS category with subcategories */}
+                {/* Categories section header */}
                 <li className="px-4 pt-4 pb-1">
                   <span className="text-[10px] font-bold uppercase tracking-widest text-white/40">
                     Categorias
                   </span>
                 </li>
+
+                {/* PETS category with subcategories */}
                 <li>
                   <Link
                     href="/categorias/pets"
@@ -156,6 +162,41 @@ export function MobileNav() {
                     </Link>
                   </li>
                 ))}
+
+                {/* PÁSSAROS category with subcategories */}
+                <li>
+                  <Link
+                    href="/categorias/passaros"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg font-bold text-sm text-white hover:bg-white/10 transition-colors"
+                  >
+                    <Bird size={20} weight="fill" className="text-sky-400" />
+                    PÁSSAROS
+                  </Link>
+                </li>
+                {PASSAROS_SUBCATEGORIES.map((sub) => (
+                  <li key={sub.slug}>
+                    <Link
+                      href={`/categorias/${sub.slug}`}
+                      onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-3 pl-11 pr-4 py-2.5 rounded-lg font-medium text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors"
+                    >
+                      {sub.name}
+                    </Link>
+                  </li>
+                ))}
+
+                {/* PEIXES category (no subcategories) */}
+                <li>
+                  <Link
+                    href="/categorias/peixes"
+                    onClick={() => setIsOpen(false)}
+                    className="flex items-center gap-3 px-4 py-3 rounded-lg font-bold text-sm text-white hover:bg-white/10 transition-colors"
+                  >
+                    <FishSimple size={20} weight="fill" className="text-teal-400" />
+                    PEIXES
+                  </Link>
+                </li>
 
                 {/* Divider */}
                 <li className="px-4 pt-3 pb-1">
