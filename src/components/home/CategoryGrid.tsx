@@ -8,11 +8,10 @@ interface CategoryCardProps {
   title: string;
   description: string;
   subcategories: string[];
-  gradient: string;
+  cardBg: string;
   borderColor: string;
   iconBg: string;
   iconShadow: string;
-  iconShadowHover: string;
   pillTextColor: string;
   pillBgColor: string;
   pillBorderColor: string;
@@ -21,13 +20,13 @@ interface CategoryCardProps {
 
 function CategoryCard({
   href, icon: IconComp, title, description, subcategories,
-  gradient, borderColor, iconBg, iconShadow, iconShadowHover,
+  cardBg, borderColor, iconBg, iconShadow,
   pillTextColor, pillBgColor, pillBorderColor, ctaColor,
 }: CategoryCardProps) {
   return (
     <Link
       href={href}
-      className={`group relative w-full overflow-hidden rounded-3xl border-2 ${borderColor} ${gradient} shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2`}
+      className={`group relative w-full overflow-hidden rounded-3xl border-2 ${borderColor} ${cardBg} shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2`}
     >
       {/* Decorative circles */}
       <div className="absolute -top-8 -right-8 w-32 h-32 bg-black/[0.03] rounded-full group-hover:scale-150 transition-transform duration-700" />
@@ -36,7 +35,7 @@ function CategoryCard({
       <div className="relative z-10 flex flex-col items-center gap-4 p-8 sm:p-10 md:p-12">
         {/* Icon container */}
         <div className="relative">
-          <div className={`w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full ${iconBg} flex items-center justify-center ${iconShadow} group-hover:${iconShadowHover} group-hover:scale-110 transition-all duration-500`}>
+          <div className={`w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full ${iconBg} flex items-center justify-center ${iconShadow} group-hover:scale-110 transition-all duration-500`}>
             <IconComp
               size={56}
               weight="fill"
@@ -100,14 +99,13 @@ export function CategoryGrid() {
             title="PETS"
             description="Rações, petiscos, acessórios, higiene e muito mais para cães e gatos"
             subcategories={["Rações Cães", "Rações Gato", "Petiscos", "Acessórios", "Higiene & Banho"]}
-            gradient="bg-gradient-to-br from-brand-forest/5 via-emerald-50 to-brand-gold/10"
-            borderColor="border-brand-forest/10 hover:border-brand-forest/30"
-            iconBg="bg-gradient-to-br from-brand-forest to-brand-forest-dark"
-            iconShadow="shadow-[0_8px_30px_rgba(45,106,30,0.35)]"
-            iconShadowHover="shadow-[0_12px_40px_rgba(45,106,30,0.5)]"
-            pillTextColor="text-brand-forest/70"
+            cardBg="bg-emerald-50 bg-linear-to-br/srgb from-brand-forest/5 via-emerald-50 to-brand-gold/10"
+            borderColor="border-brand-forest/15 hover:border-brand-forest/35"
+            iconBg="bg-brand-forest bg-linear-to-br/srgb from-brand-forest to-brand-forest-dark"
+            iconShadow="shadow-[0_8px_30px_rgba(45,106,30,0.35)] group-hover:shadow-[0_12px_40px_rgba(45,106,30,0.5)]"
+            pillTextColor="text-brand-forest/80"
             pillBgColor="bg-brand-forest/[0.08]"
-            pillBorderColor="border-brand-forest/10"
+            pillBorderColor="border-brand-forest/15"
             ctaColor="text-brand-forest"
           />
 
@@ -116,13 +114,12 @@ export function CategoryGrid() {
             href="/categorias/passaros"
             icon={Bird}
             title="PÁSSAROS"
-            description="Gaiolas, rações, acessórios e tudo para a criação e cuidado de aves"
-            subcategories={["Gaiolas", "Pássaros ON"]}
-            gradient="bg-gradient-to-br from-sky-50 via-blue-50 to-cyan-50"
-            borderColor="border-sky-200/50 hover:border-sky-400/50"
-            iconBg="bg-gradient-to-br from-sky-500 to-blue-600"
-            iconShadow="shadow-[0_8px_30px_rgba(14,165,233,0.35)]"
-            iconShadowHover="shadow-[0_12px_40px_rgba(14,165,233,0.5)]"
+            description="Rações, sementes a granel, gaiolas, acessórios e tudo para o cuidado de aves"
+            subcategories={[]}
+            cardBg="bg-sky-50 bg-linear-to-br/srgb from-sky-50 via-blue-50 to-cyan-50"
+            borderColor="border-sky-200/70 hover:border-sky-400/70"
+            iconBg="bg-sky-600 bg-linear-to-br/srgb from-sky-500 to-blue-600"
+            iconShadow="shadow-[0_8px_30px_rgba(14,165,233,0.35)] group-hover:shadow-[0_12px_40px_rgba(14,165,233,0.5)]"
             pillTextColor="text-sky-600/80"
             pillBgColor="bg-sky-100/60"
             pillBorderColor="border-sky-200/60"
@@ -136,11 +133,10 @@ export function CategoryGrid() {
             title="PEIXES"
             description="Rações, aquários, acessórios e produtos para o cuidado dos seus peixes"
             subcategories={[]}
-            gradient="bg-gradient-to-br from-teal-50 via-cyan-50 to-emerald-50"
-            borderColor="border-teal-200/50 hover:border-teal-400/50"
-            iconBg="bg-gradient-to-br from-teal-500 to-cyan-600"
-            iconShadow="shadow-[0_8px_30px_rgba(20,184,166,0.35)]"
-            iconShadowHover="shadow-[0_12px_40px_rgba(20,184,166,0.5)]"
+            cardBg="bg-teal-50 bg-linear-to-br/srgb from-teal-50 via-cyan-50 to-emerald-50"
+            borderColor="border-teal-200/70 hover:border-teal-400/70"
+            iconBg="bg-teal-600 bg-linear-to-br/srgb from-teal-500 to-cyan-600"
+            iconShadow="shadow-[0_8px_30px_rgba(20,184,166,0.35)] group-hover:shadow-[0_12px_40px_rgba(20,184,166,0.5)]"
             pillTextColor="text-teal-600/80"
             pillBgColor="bg-teal-100/60"
             pillBorderColor="border-teal-200/60"

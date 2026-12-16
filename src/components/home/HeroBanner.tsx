@@ -15,8 +15,8 @@ export function HeroBanner() {
           priority
         />
         {/* Overlay gradient for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-dark/50 via-transparent to-transparent md:hidden" />
+        <div className="absolute inset-0 bg-linear-to-r/srgb from-brand-dark/90 via-brand-dark/70 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t/srgb from-brand-dark/50 via-transparent to-transparent md:hidden" />
       </div>
 
       {/* Content */}

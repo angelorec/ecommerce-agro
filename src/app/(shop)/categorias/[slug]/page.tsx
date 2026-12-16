@@ -4,7 +4,7 @@ import { ProductCard } from "@/components/product/ProductCard";
 import { PetsCategoryClient } from "@/components/product/PetsCategoryClient";
 import { PassarosCategoryClient } from "@/components/product/PassarosCategoryClient";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { CaretDown, PawPrint, Bird, FishSimple } from "@phosphor-icons/react/dist/ssr";
 
 export const dynamic = 'force-dynamic';
@@ -17,14 +17,6 @@ const PETS_SUB_SLUGS = [
   "racoes-gato",
 ];
 
-const PASSAROS_SUB_SLUGS = [
-  "gaiolas",
-  "passaros-on",
-];
-
-/** Top-level category slugs that get a special page layout */
-const PARENT_CATEGORIES = ["pets", "passaros", "peixes"];
-
 interface Props {
   params: Promise<{
     slug: string;
@@ -33,6 +25,11 @@ interface Props {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
+
+  // Redirect legacy Pássaros subcategories directly to Pássaros
+  if (slug === "gaiolas" || slug === "passaros-on") {
+    redirect("/categorias/passaros");
+  }
 
   // ── PETS Category: special page with subcategory tabs ──
   if (slug === "pets") {
@@ -55,8 +52,7 @@ export default async function CategoryPage({ params }: Props) {
           </nav>
 
           {/* PETS Header Banner */}
-          <div className="bg-gradient-to-r from-brand-forest via-brand-forest-dark to-brand-forest rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
+          <div className="bg-brand-forest bg-linear-to-r/srgb from-brand-forest via-brand-forest-dark to-brand-forest rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden shadow-md">
             <div className="absolute top-4 right-8 opacity-10 hidden sm:block">
               <PawPrint size={120} weight="fill" />
             </div>
@@ -66,19 +62,19 @@ export default async function CategoryPage({ params }: Props) {
 
             <div className="relative z-10">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 flex items-center justify-center border border-white/20">
                   <PawPrint size={28} weight="fill" className="text-brand-gold sm:w-8 sm:h-8" />
                 </div>
                 <div>
-                  <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight">
+                  <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight text-white">
                     PETS
                   </h1>
-                  <p className="text-white/60 text-xs sm:text-sm font-medium mt-0.5">
+                  <p className="text-white/80 text-xs sm:text-sm font-medium mt-0.5">
                     {allPetsProducts.length} produtos disponíveis
                   </p>
                 </div>
               </div>
-              <p className="text-white/80 max-w-2xl text-base sm:text-lg">
+              <p className="text-white/90 max-w-2xl text-base sm:text-lg">
                 Tudo para cães e gatos: rações premium, petiscos, acessórios, higiene e muito mais com a qualidade Rancho dos Pinheiros.
               </p>
             </div>
@@ -93,15 +89,9 @@ export default async function CategoryPage({ params }: Props) {
     );
   }
 
-  // ── PÁSSAROS Category: special page with subcategory tabs ──
+  // ── PÁSSAROS Category: unified "TODOS" view ──
   if (slug === "passaros") {
     const { data: allPassarosProducts } = await getProducts(1, 200, "passaros");
-
-    const productsBySubcategory: Record<string, typeof allPassarosProducts> = {};
-    for (const subSlug of PASSAROS_SUB_SLUGS) {
-      const { data: subProducts } = await getProducts(1, 200, subSlug);
-      productsBySubcategory[subSlug] = subProducts;
-    }
 
     return (
       <div className="bg-gray-50 min-h-screen py-6 sm:py-8">
@@ -114,39 +104,35 @@ export default async function CategoryPage({ params }: Props) {
           </nav>
 
           {/* PÁSSAROS Header Banner */}
-          <div className="bg-gradient-to-r from-sky-500 via-blue-600 to-sky-600 rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
-            <div className="absolute top-4 right-8 opacity-10 hidden sm:block">
+          <div className="bg-sky-600 bg-linear-to-r/srgb from-sky-500 via-blue-600 to-sky-600 rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden shadow-md">
+            <div className="absolute top-4 right-8 opacity-15 hidden sm:block">
               <Bird size={120} weight="fill" />
             </div>
-            <div className="absolute bottom-2 right-32 opacity-5 hidden sm:block">
+            <div className="absolute bottom-2 right-32 opacity-10 hidden sm:block">
               <Bird size={80} weight="fill" />
             </div>
 
             <div className="relative z-10">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 flex items-center justify-center border border-white/20">
                   <Bird size={28} weight="fill" className="text-yellow-300 sm:w-8 sm:h-8" />
                 </div>
                 <div>
-                  <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight">
+                  <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight text-white">
                     PÁSSAROS
                   </h1>
-                  <p className="text-white/60 text-xs sm:text-sm font-medium mt-0.5">
+                  <p className="text-white/80 text-xs sm:text-sm font-medium mt-0.5">
                     {allPassarosProducts.length} produtos disponíveis
                   </p>
                 </div>
               </div>
-              <p className="text-white/80 max-w-2xl text-base sm:text-lg">
-                Gaiolas, rações, acessórios e tudo para a criação e cuidado de aves com a qualidade Rancho dos Pinheiros.
+              <p className="text-white/90 max-w-2xl text-base sm:text-lg">
+                Rações, sementes a granel, gaiolas, acessórios e tudo para a criação e cuidado de aves com a qualidade Rancho dos Pinheiros.
               </p>
             </div>
           </div>
 
-          <PassarosCategoryClient
-            allProducts={allPassarosProducts}
-            productsBySubcategory={productsBySubcategory}
-          />
+          <PassarosCategoryClient allProducts={allPassarosProducts} />
         </div>
       </div>
     );
@@ -167,30 +153,29 @@ export default async function CategoryPage({ params }: Props) {
           </nav>
 
           {/* PEIXES Header Banner */}
-          <div className="bg-gradient-to-r from-teal-500 via-cyan-600 to-teal-600 rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-black/10 mix-blend-overlay" />
-            <div className="absolute top-4 right-8 opacity-10 hidden sm:block">
+          <div className="bg-teal-600 bg-linear-to-r/srgb from-teal-500 via-cyan-600 to-teal-600 rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden shadow-md">
+            <div className="absolute top-4 right-8 opacity-15 hidden sm:block">
               <FishSimple size={120} weight="fill" />
             </div>
-            <div className="absolute bottom-2 right-32 opacity-5 hidden sm:block">
+            <div className="absolute bottom-2 right-32 opacity-10 hidden sm:block">
               <FishSimple size={80} weight="fill" />
             </div>
 
             <div className="relative z-10">
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center border border-white/20">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 flex items-center justify-center border border-white/20">
                   <FishSimple size={28} weight="fill" className="text-cyan-200 sm:w-8 sm:h-8" />
                 </div>
                 <div>
-                  <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight">
+                  <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight text-white">
                     PEIXES
                   </h1>
-                  <p className="text-white/60 text-xs sm:text-sm font-medium mt-0.5">
+                  <p className="text-white/80 text-xs sm:text-sm font-medium mt-0.5">
                     {allPeixesProducts.length} produtos disponíveis
                   </p>
                 </div>
               </div>
-              <p className="text-white/80 max-w-2xl text-base sm:text-lg">
+              <p className="text-white/90 max-w-2xl text-base sm:text-lg">
                 Rações, aquários, acessórios e produtos para o cuidado dos seus peixes com a qualidade Rancho dos Pinheiros.
               </p>
             </div>
@@ -250,12 +235,14 @@ export default async function CategoryPage({ params }: Props) {
   const parentLabel = parentSlug === 'pets' ? 'PETS' : parentSlug === 'passaros' ? 'PÁSSAROS' : parentSlug === 'peixes' ? 'PEIXES' : null;
   const parentHref = parentSlug ? `/categorias/${parentSlug}` : null;
 
-  // Choose colors based on parent
-  const bannerBg = parentSlug === 'passaros'
-    ? 'bg-gradient-to-r from-sky-500 via-blue-600 to-sky-600'
+  // Choose colors based on parent or ofertas
+  const bannerBg = slug === 'ofertas'
+    ? 'bg-brand-red bg-linear-to-r/srgb from-brand-red via-brand-red-dark to-brand-red'
+    : parentSlug === 'passaros'
+    ? 'bg-sky-600 bg-linear-to-r/srgb from-sky-500 via-blue-600 to-sky-600'
     : parentSlug === 'peixes'
-    ? 'bg-gradient-to-r from-teal-500 via-cyan-600 to-teal-600'
-    : 'bg-brand-forest';
+    ? 'bg-teal-600 bg-linear-to-r/srgb from-teal-500 via-cyan-600 to-teal-600'
+    : 'bg-brand-forest bg-linear-to-r/srgb from-brand-forest via-brand-forest-dark to-brand-forest';
 
   return (
     <div className="bg-gray-50 min-h-screen py-6 sm:py-8">
@@ -279,14 +266,12 @@ export default async function CategoryPage({ params }: Props) {
         </nav>
 
         {/* Category Header Banner */}
-        <div className={`${bannerBg} rounded-xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden`}>
-          <div className="absolute inset-0 bg-black/10 mix-blend-overlay"></div>
-          
+        <div className={`${bannerBg} rounded-2xl p-6 sm:p-8 md:p-12 mb-8 text-white relative overflow-hidden shadow-md`}>
           <div className="relative z-10">
-            <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight mb-4">
+            <h1 className="font-display font-black text-2xl sm:text-3xl md:text-5xl uppercase tracking-tight mb-4 text-white">
               {categoryName}
             </h1>
-            <p className="text-white/80 max-w-2xl text-base sm:text-lg">
+            <p className="text-white/90 max-w-2xl text-base sm:text-lg">
               {slug === 'ofertas' 
                 ? 'Os melhores preços e oportunidades para você economizar sem abrir mão da qualidade.'
                 : 'Tudo o que você precisa com a qualidade e confiança que só o Rancho dos Pinheiros tem.'}

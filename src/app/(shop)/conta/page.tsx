@@ -136,7 +136,7 @@ export default function AccountPage() {
             </div>
 
             {/* Loyalty / Producer notice */}
-            <div className="bg-gradient-to-r from-brand-forest to-emerald-900 text-white p-6 rounded-2xl shadow-sm">
+            <div className="bg-brand-forest bg-linear-to-r/srgb from-brand-forest to-emerald-900 text-white p-6 rounded-2xl shadow-sm">
               <h3 className="font-bold text-base mb-1">🌾 Programa Produtor Rural Rancho</h3>
               <p className="text-xs text-emerald-100 leading-relaxed mb-4">
                 Seu cadastro está vinculado ao HIPER ERP com condições exclusivas de faturamento direto no boleto bancário para compras de grande volume em rações e sementes.

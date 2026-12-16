@@ -99,11 +99,13 @@ export function CartDrawer() {
                 <ul className="space-y-4">
                   {items.map((item) => {
                     const price = item.product.promotionalPrice || item.product.price;
+                    const itemKey = item.variantKey ?? item.product.id;
                     return (
-                      <li key={item.product.id} className="bg-white rounded-lg p-3 border border-gray-200 flex gap-4 relative shadow-sm">
+                      <li key={itemKey} className="bg-white rounded-lg p-3 border border-gray-200 flex gap-4 relative shadow-sm">
                         <button 
-                          onClick={() => removeItem(item.product.id)}
+                          onClick={() => removeItem(itemKey)}
                           className="absolute top-2 right-2 p-1 text-gray-400 hover:text-brand-red transition-colors"
+                          aria-label={`Remover ${item.product.name}`}
                         >
                           <Trash size={18} />
                         </button>
@@ -122,12 +124,17 @@ export function CartDrawer() {
                               {item.product.name}
                             </h4>
                           </Link>
+                          {item.selectedWeight && (
+                            <span className="mt-1 self-start inline-block text-[10px] font-bold uppercase tracking-wide bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
+                              A Granel • {item.selectedWeight}
+                            </span>
+                          )}
                           
                           <div className="mt-auto pt-2 flex items-center justify-between">
                             {/* Quantity Control */}
                             <div className="flex items-center border border-gray-200 rounded-md bg-gray-50 h-8">
                               <button 
-                                onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                                onClick={() => updateQuantity(itemKey, item.quantity - 1)}
                                 className="w-8 h-full flex items-center justify-center text-gray-500 hover:text-brand-dark hover:bg-gray-100 transition-colors"
                                 disabled={item.quantity <= 1}
                               >
@@ -137,7 +144,7 @@ export function CartDrawer() {
                                 {item.quantity}
                               </span>
                               <button 
-                                onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                                onClick={() => updateQuantity(itemKey, item.quantity + 1)}
                                 className="w-8 h-full flex items-center justify-center text-gray-500 hover:text-brand-dark hover:bg-gray-100 transition-colors"
                                 disabled={item.quantity >= item.product.stock}
                               >

@@ -18,11 +18,6 @@ const PETS_SUBCATEGORIES = [
   { slug: "racoes-gato",           name: "Rações de Gato" },
 ];
 
-const PASSAROS_SUBCATEGORIES = [
-  { slug: "gaiolas",     name: "Gaiolas" },
-  { slug: "passaros-on", name: "Pássaros ON" },
-];
-
 const emptySubscribe = () => () => {};
 function useHydrated() {
   return useSyncExternalStore(emptySubscribe, () => true, () => false);
@@ -163,7 +158,7 @@ export function MobileNav() {
                   </li>
                 ))}
 
-                {/* PÁSSAROS category with subcategories */}
+                {/* PÁSSAROS category (no subcategories) */}
                 <li>
                   <Link
                     href="/categorias/passaros"
@@ -174,17 +169,6 @@ export function MobileNav() {
                     PÁSSAROS
                   </Link>
                 </li>
-                {PASSAROS_SUBCATEGORIES.map((sub) => (
-                  <li key={sub.slug}>
-                    <Link
-                      href={`/categorias/${sub.slug}`}
-                      onClick={() => setIsOpen(false)}
-                      className="flex items-center gap-3 pl-11 pr-4 py-2.5 rounded-lg font-medium text-sm text-white/60 hover:bg-white/10 hover:text-white transition-colors"
-                    >
-                      {sub.name}
-                    </Link>
-                  </li>
-                ))}
 
                 {/* PEIXES category (no subcategories) */}
                 <li>

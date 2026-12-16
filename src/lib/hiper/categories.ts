@@ -235,8 +235,6 @@ const DISPLAY_ORDER: string[] = [
   'higiene-banho',
   'vermifugos',
   'passaros',
-  'gaiolas',
-  'passaros-on',
   'peixes',
   'racoes-avicola',
 ];
@@ -250,7 +248,6 @@ const FALLBACK_CATEGORIES: HiperCategory[] = [
   { id: 'cat-higiene-banho',         name: 'Higiene & Banho',         slug: 'higiene-banho',         parentId: 'pets' },
   { id: 'cat-vermifugos',            name: 'Vermífugos',              slug: 'vermifugos' },
   { id: 'cat-passaros',              name: 'Pássaros',                slug: 'passaros' },
-  { id: 'cat-gaiolas',               name: 'Gaiolas',                 slug: 'gaiolas',               parentId: 'passaros' },
   { id: 'cat-peixes',                name: 'Peixes',                  slug: 'peixes' },
   { id: 'cat-racoes-avicola',        name: 'Rações Avícola',          slug: 'racoes-avicola' },
 ];
@@ -310,6 +307,15 @@ export async function getCategories(): Promise<HiperCategory[]> {
 
       // Skip the generic "Todos os Pets" — not a browsable sub-category
       if (mapped.slug === 'pets') return;
+
+      // Consolidate all Pássaros entries (Gaiolas, Pássaros ON) into the single "Pássaros" category
+      if (mapped.parentId === 'passaros' || mapped.slug === 'gaiolas' || mapped.slug === 'passaros-on') {
+        mapped = {
+          id: 'cat-passaros',
+          name: 'Pássaros',
+          slug: 'passaros',
+        };
+      }
 
       if (categoriesMap.has(mapped.slug)) {
         categoriesMap.get(mapped.slug)!.productCount += 1;

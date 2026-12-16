@@ -31,6 +31,7 @@ const orderSchema = z.object({
     unitPrice: z.number().min(0),
     originalPrice: z.number().min(0),
     images: z.array(z.string()).default([]),
+    selectedWeight: z.string().optional(),
   })).min(1, 'Carrinho vazio'),
   observacao: z.string().default(''),
 });
@@ -70,6 +71,7 @@ export async function POST(request: NextRequest) {
         isActive: true,
       },
       quantity: item.quantity,
+      selectedWeight: item.selectedWeight,
     }));
 
     const orderResponse = await createHiperOrder(

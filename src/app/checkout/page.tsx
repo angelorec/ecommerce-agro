@@ -81,6 +81,7 @@ export default function CheckoutPage() {
             unitPrice: item.product.promotionalPrice ?? item.product.price,
             originalPrice: item.product.price,
             images: item.product.images,
+            selectedWeight: item.selectedWeight,
           })),
           observacao: '',
         }),
@@ -325,15 +326,18 @@ export default function CheckoutPage() {
               <div className="space-y-4 max-h-[300px] overflow-y-auto mb-6 pr-2">
                 {items.map(item => {
                   const price = item.product.promotionalPrice || item.product.price;
+                  const itemKey = item.variantKey ?? item.product.id;
                   return (
-                    <div key={item.product.id} className="flex gap-3">
+                    <div key={itemKey} className="flex gap-3">
                       <div className="w-16 h-16 bg-gray-50 rounded border border-gray-100 relative flex-shrink-0 overflow-hidden">
                         <img src={item.product.images[0] || '/images/placeholder.jpg'} alt={item.product.name} className="w-full h-full object-contain p-1" />
                       </div>
                       <div className="flex-1">
                         <h4 className="text-sm font-medium text-brand-dark line-clamp-2 leading-tight mb-1">{item.product.name}</h4>
                         <div className="flex items-center justify-between mt-auto">
-                          <span className="text-xs text-gray-500">Qtd: {item.quantity}</span>
+                          <span className="text-xs text-gray-500">
+                            Qtd: {item.quantity}{item.selectedWeight ? ` • ${item.selectedWeight}` : ''}
+                          </span>
                           <span className="font-bold text-sm">R$ {(price * item.quantity).toFixed(2).replace('.', ',')}</span>
                         </div>
                       </div>

@@ -129,8 +129,8 @@ const MOCK_PRODUCTS: HiperProduct[] = [
     promotionalPrice: 79.90,
     stock: 15,
     sku: 'GAIOLA-CANARIO-01',
-    categoryId: 'cat-gaiolas',
-    categoryName: 'Gaiolas',
+    categoryId: 'cat-passaros',
+    categoryName: 'Pássaros',
     images: ['https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=800&q=80'],
     weight: 1.5,
     brand: 'Rancho das Aves',
@@ -138,15 +138,15 @@ const MOCK_PRODUCTS: HiperProduct[] = [
   },
   {
     id: 'p22',
-    name: 'Mistura Especial para Calopsita e Pássaros 500g',
-    description: 'Alimento completo e balanceado com sementes nobres selecionadas para calopsitas e agapornis.',
-    price: 18.90,
+    name: 'GR- Mistura Especial para Calopsita e Pássaros (A Granel)',
+    description: 'Alimento completo e balanceado com sementes nobres selecionadas para calopsitas e agapornis. Vendido a granel (preço base de 1kg).',
+    price: 20.00,
     stock: 45,
-    sku: 'RACAO-CALOPSITA-500G',
-    categoryId: 'cat-passaros-on',
-    categoryName: 'Pássaros ON',
+    sku: 'GR-CALOPSITA',
+    categoryId: 'cat-passaros',
+    categoryName: 'Pássaros',
     images: ['https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=800&q=80'],
-    weight: 0.5,
+    weight: 1,
     brand: 'NutriAves',
     isActive: true,
   },
@@ -253,8 +253,14 @@ function normalizeHiperProduct(raw: HiperRawProduct): HiperProduct {
   } else {
     // Standard mapping from category name
     const mapping = CATEGORY_MAPPING[normalized];
-    friendlyName = mapping?.name || rawCatName;
-    catSlug = mapping?.slug || getCategorySlug(rawCatName);
+    if (mapping?.parent === 'passaros' || mapping?.slug === 'passaros') {
+      // Unify all Pássaros subcategories (Gaiolas, Pássaros ON) into Pássaros
+      friendlyName = 'Pássaros';
+      catSlug = 'passaros';
+    } else {
+      friendlyName = mapping?.name || rawCatName;
+      catSlug = mapping?.slug || getCategorySlug(rawCatName);
+    }
   }
 
   return {

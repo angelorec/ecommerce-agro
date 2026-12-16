@@ -5,6 +5,8 @@ import { HiperProduct } from './hiper/types';
 export interface CartItem {
   product: HiperProduct;
   quantity: number;
+  selectedWeight?: string;
+  variantKey?: string;
 }
 
 interface CartState {
@@ -12,9 +14,9 @@ interface CartState {
   isOpen: boolean;
   
   // Actions
-  addItem: (product: HiperProduct, quantity?: number) => void;
-  removeItem: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  addItem: (product: HiperProduct, quantity?: number, selectedWeight?: string) => void;
+  removeItem: (itemKey: string) => void;
+  updateQuantity: (itemKey: string, quantity: number) => void;
   clearCart: () => void;
   setIsOpen: (isOpen: boolean) => void;
   toggleCart: () => void;
@@ -24,22 +26,27 @@ interface CartState {
   getSubtotal: () => number;
 }
 
+function getItemKey(item: Pick<CartItem, 'product' | 'selectedWeight' | 'variantKey'>): string {
+  if (item.variantKey) return item.variantKey;
+  return item.selectedWeight ? `${item.product.id}__${item.selectedWeight}` : item.product.id;
+}
+
 export const useCart = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
       isOpen: false,
       
-      addItem: (product, quantity = 1) => {
+      addItem: (product, quantity = 1, selectedWeight) => {
+        const key = selectedWeight ? `${product.id}__${selectedWeight}` : product.id;
         set((state) => {
-          const existingItem = state.items.find(item => item.product.id === product.id);
+          const existingItem = state.items.find(item => getItemKey(item) === key);
           
           if (existingItem) {
-            // Update quantity, up to max stock
             const newQuantity = Math.min(existingItem.quantity + quantity, product.stock);
             return {
               items: state.items.map(item => 
-                item.product.id === product.id 
+                getItemKey(item) === key
                   ? { ...item, quantity: newQuantity } 
                   : item
               ),
@@ -48,28 +55,36 @@ export const useCart = create<CartState>()(
           }
           
           return {
-            items: [...state.items, { product, quantity: Math.min(quantity, product.stock) }],
+            items: [
+              ...state.items,
+              {
+                product,
+                quantity: Math.min(quantity, product.stock),
+                selectedWeight,
+                variantKey: key,
+              },
+            ],
             isOpen: true
           };
         });
       },
       
-      removeItem: (productId) => {
+      removeItem: (itemKey) => {
         set((state) => ({
-          items: state.items.filter(item => item.product.id !== productId)
+          items: state.items.filter(item => getItemKey(item) !== itemKey)
         }));
       },
       
-      updateQuantity: (productId, quantity) => {
+      updateQuantity: (itemKey, quantity) => {
         set((state) => {
-          const item = state.items.find(i => i.product.id === productId);
+          const item = state.items.find(i => getItemKey(i) === itemKey);
           if (!item) return state;
           
           const newQuantity = Math.max(1, Math.min(quantity, item.product.stock));
           
           return {
             items: state.items.map(i => 
-              i.product.id === productId 
+              getItemKey(i) === itemKey
                 ? { ...i, quantity: newQuantity } 
                 : i
             )

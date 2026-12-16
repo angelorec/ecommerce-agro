@@ -78,6 +78,15 @@ export async function createHiperOrder(
     numero: '',
   };
 
+  const bulkNotes = cartItems
+    .filter((item) => item.selectedWeight)
+    .map((item) => `${item.product.name} [${item.selectedWeight} x${item.quantity}]`);
+
+  const baseNote = observacao || `Pedido via e-commerce Rancho dos Pinheiros`;
+  const fullNote = bulkNotes.length > 0
+    ? `${baseNote} | A Granel: ${bulkNotes.join(', ')}`
+    : baseNote;
+
   const payload: HiperOrderPayload = {
     cliente: {
       documento: customer.cpf.replace(/\D/g, ''),
@@ -105,7 +114,7 @@ export async function createHiperOrder(
       },
     ],
     numeroPedidoDeVenda: '',
-    observacaoDoPedidoDeVenda: observacao || `Pedido via e-commerce Rancho dos Pinheiros`,
+    observacaoDoPedidoDeVenda: fullNote,
     valorDoFrete: shippingCost,
   };
 

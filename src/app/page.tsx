@@ -5,7 +5,7 @@ import { TrustBar } from "@/components/home/TrustBar";
 import { ProductCard } from "@/components/product/ProductCard";
 import { OffersCarousel } from "@/components/home/OffersCarousel";
 import { getFeaturedProducts, getProducts } from "@/lib/hiper/products";
-import { PawPrint, Bird, FishSimple } from "@phosphor-icons/react/dist/ssr";
+import { PawPrint } from "@phosphor-icons/react/dist/ssr";
 
 export const dynamic = 'force-dynamic';
 

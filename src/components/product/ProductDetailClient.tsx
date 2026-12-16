@@ -1,37 +1,60 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
-import { getProductBySlug, getFeaturedProducts } from "@/lib/hiper/products";
+import { useState } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import Link from "next/link";
 import { ShoppingCart, Truck, ShieldCheck, CheckCircle, Minus, Plus, PawPrint } from "@phosphor-icons/react";
-import { notFound } from "next/navigation";
 import { useCart } from "@/lib/cart";
 import { HiperProduct } from "@/lib/hiper/types";
+import {
+  BULK_WEIGHT_OPTIONS,
+  BulkWeightOption,
+  DEFAULT_BULK_OPTION,
+  buildBulkCartProduct,
+  calculateBulkPrice,
+  getBulkMaxStock,
+  isBulkProduct,
+} from "@/lib/hiper/bulk";
 
 interface ProductDetailClientProps {
   product: HiperProduct;
   relatedProducts: HiperProduct[];
 }
 
-const emptySubscribe = () => () => {};
-function useHydrated() {
-  return useSyncExternalStore(emptySubscribe, () => true, () => false);
-}
-
 function ProductDetailClient({ product, relatedProducts }: ProductDetailClientProps) {
   const { addItem } = useCart();
-  const mounted = useHydrated();
   const [quantity, setQuantity] = useState(1);
   const [imgError, setImgError] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [selectedWeight, setSelectedWeight] = useState<BulkWeightOption>(DEFAULT_BULK_OPTION);
 
-  const hasDiscount = product.promotionalPrice && product.promotionalPrice < product.price;
-  const currentPrice = hasDiscount ? product.promotionalPrice! : product.price;
+  const isBulk = isBulkProduct(product);
+  const hasDiscount = Boolean(product.promotionalPrice && product.promotionalPrice < product.price);
+
+  const displayBasePrice = isBulk
+    ? calculateBulkPrice(product.price, selectedWeight.factor)
+    : product.price;
+  const displayPromoPrice = hasDiscount
+    ? (isBulk ? calculateBulkPrice(product.promotionalPrice!, selectedWeight.factor) : product.promotionalPrice!)
+    : undefined;
+  const currentPrice = displayPromoPrice ?? displayBasePrice;
+  const maxStock = isBulk ? getBulkMaxStock(product.stock, selectedWeight.factor) : product.stock;
+
+  const handleSelectWeight = (option: BulkWeightOption) => {
+    setSelectedWeight(option);
+    const nextMax = getBulkMaxStock(product.stock, option.factor);
+    if (nextMax > 0 && quantity > nextMax) {
+      setQuantity(nextMax);
+    }
+  };
 
   const handleAddToCart = () => {
-    addItem(product, quantity);
+    if (isBulk) {
+      addItem(buildBulkCartProduct(product, selectedWeight), quantity, selectedWeight.label);
+    } else {
+      addItem(product, quantity);
+    }
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 2000);
   };
@@ -98,9 +121,16 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
 
           {/* Right: Product Info & Buy */}
           <div className="w-full lg:w-[40%] flex flex-col">
-            <span className="text-xs font-bold text-brand-gold uppercase tracking-widest mb-2">
-              🐾 {product.categoryName}
-            </span>
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
+              <span className="text-xs font-bold text-brand-gold uppercase tracking-widest">
+                🐾 {product.categoryName}
+              </span>
+              {isBulk && (
+                <span className="bg-amber-100 text-amber-800 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                  Produto A Granel (preço base 1kg)
+                </span>
+              )}
+            </div>
             
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-brand-dark leading-tight mb-2">
               {product.name}
@@ -111,24 +141,67 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
               <span>SKU: {product.sku}</span>
             </div>
 
+            {/* Bulk Weight Selector */}
+            {isBulk && (
+              <div className="mb-6">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5">
+                  Selecione o peso (A Granel):
+                </p>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {BULK_WEIGHT_OPTIONS.map((opt) => {
+                    const isSelected = selectedWeight.label === opt.label;
+                    const optPrice = calculateBulkPrice(
+                      hasDiscount ? product.promotionalPrice! : product.price,
+                      opt.factor
+                    );
+                    return (
+                      <button
+                        key={opt.label}
+                        type="button"
+                        onClick={() => handleSelectWeight(opt)}
+                        className={`flex flex-col items-center justify-center py-3 px-2 rounded-xl border-2 transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-brand-forest bg-brand-forest/5 text-brand-forest shadow-sm"
+                            : "border-gray-200 bg-white text-brand-dark hover:border-brand-forest/40"
+                        }`}
+                      >
+                        <span className="font-display font-black text-base">{opt.label}</span>
+                        <span className="text-xs font-semibold text-gray-500 mt-0.5">
+                          R$ {optPrice.toFixed(2).replace(".", ",")}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Price Section */}
             <div className="mb-8">
-              {hasDiscount ? (
+              {displayPromoPrice !== undefined ? (
                 <div className="flex flex-col">
-                  <span className="text-gray-400 line-through text-lg">De R$ {product.price.toFixed(2).replace('.', ',')}</span>
-                  <div className="flex items-center gap-3">
+                  <span className="text-gray-400 line-through text-lg">De R$ {displayBasePrice.toFixed(2).replace('.', ',')}</span>
+                  <div className="flex items-center gap-3 flex-wrap">
                     <span className="font-display font-black text-4xl text-brand-forest">
-                      R$ {product.promotionalPrice!.toFixed(2).replace('.', ',')}
+                      R$ {displayPromoPrice.toFixed(2).replace('.', ',')}
                     </span>
+                    {isBulk && (
+                      <span className="text-sm font-bold text-gray-500">/ {selectedWeight.label}</span>
+                    )}
                     <span className="bg-green-100 text-green-800 text-xs font-bold px-2 py-1 rounded">
-                      -{Math.round(((product.price - product.promotionalPrice!) / product.price) * 100)}%
+                      -{Math.round(((displayBasePrice - displayPromoPrice) / displayBasePrice) * 100)}%
                     </span>
                   </div>
                 </div>
               ) : (
-                <span className="font-display font-black text-4xl text-brand-forest">
-                  R$ {product.price.toFixed(2).replace('.', ',')}
-                </span>
+                <div className="flex items-baseline gap-2 flex-wrap">
+                  <span className="font-display font-black text-4xl text-brand-forest">
+                    R$ {displayBasePrice.toFixed(2).replace('.', ',')}
+                  </span>
+                  {isBulk && (
+                    <span className="text-sm font-bold text-gray-500">/ {selectedWeight.label}</span>
+                  )}
+                </div>
               )}
               
               <div className="mt-2 text-sm text-gray-500">
@@ -142,11 +215,11 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
 
             {/* Stock status */}
             <div className="flex items-center gap-2 mb-6 text-sm">
-              {product.stock > 0 ? (
+              {maxStock > 0 ? (
                 <>
                   <CheckCircle size={20} weight="fill" className="text-green-500" />
                   <span className="font-medium text-green-700">
-                    {product.stock > 10 ? 'Em estoque' : `Últimas ${product.stock} unidades!`}
+                    {maxStock > 10 ? 'Em estoque' : `Últimas ${maxStock} unidades!`}
                   </span>
                 </>
               ) : (
@@ -159,6 +232,7 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
               {/* Quantity Selector */}
               <div className="flex items-center border border-gray-300 rounded-md h-14 bg-white">
                 <button 
+                  type="button"
                   onClick={() => setQuantity(q => Math.max(1, q - 1))}
                   disabled={quantity <= 1}
                   className="px-4 h-full text-gray-500 hover:text-brand-dark transition-colors text-xl font-medium disabled:opacity-30"
@@ -167,8 +241,9 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
                 </button>
                 <span className="w-12 text-center font-bold text-brand-dark text-lg">{quantity}</span>
                 <button 
-                  onClick={() => setQuantity(q => Math.min(product.stock, q + 1))}
-                  disabled={quantity >= product.stock}
+                  type="button"
+                  onClick={() => setQuantity(q => Math.min(maxStock, q + 1))}
+                  disabled={quantity >= maxStock}
                   className="px-4 h-full text-gray-500 hover:text-brand-dark transition-colors text-xl font-medium disabled:opacity-30"
                 >
                   <Plus size={16} weight="bold" />
@@ -176,9 +251,10 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
               </div>
               
               <button 
+                type="button"
                 onClick={handleAddToCart}
-                disabled={product.stock === 0}
-                className="flex-1 h-14 bg-brand-forest hover:bg-brand-forest-light text-white font-bold text-lg rounded-md flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-lg shadow-brand-forest/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                disabled={maxStock === 0}
+                className="flex-1 h-14 bg-brand-forest hover:bg-brand-forest-light text-white font-bold text-lg rounded-md flex items-center justify-center gap-3 transition-all active:scale-[0.98] shadow-lg shadow-brand-forest/30 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {addedFeedback ? (
                   <>
@@ -234,7 +310,7 @@ function ProductDetailClient({ product, relatedProducts }: ProductDetailClientPr
               <h4 className="font-bold text-brand-dark mt-6 mb-2">Especificações Técnicas:</h4>
               <ul className="list-disc pl-5 space-y-1">
                 <li><strong>Marca:</strong> {product.brand}</li>
-                <li><strong>Peso/Volume:</strong> {product.weight} {product.weight > 100 ? 'g/ml' : 'kg/L'}</li>
+                <li><strong>Peso/Volume:</strong> {isBulk ? `${selectedWeight.label} (A Granel)` : `${product.weight} ${product.weight > 100 ? 'g/ml' : 'kg/L'}`}</li>
                 <li><strong>Categoria:</strong> {product.categoryName}</li>
                 <li><strong>SKU:</strong> {product.sku}</li>
               </ul>
